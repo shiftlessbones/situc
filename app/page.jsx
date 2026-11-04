@@ -15,6 +15,17 @@ const updates = [
   { date: '06 Aug 2024', tag: 'Press', title: 'Why social security must reach informal workers', color: 'yellow' },
 ]
 
+const organizationDocs = [
+  { title: 'स्वतन्त्र संचार तथा छापाखाना श्रमिक संगठन', src: '/pdfs/org-1.pdf' },
+  { title: 'प्रजातान्त्रिक स्वास्थ्यकर्मी श्रमिक संगठन', src: '/pdfs/org-2.pdf' },
+  { title: 'राष्ट्रिय सौन्दर्य स्वरोजगार श्रमिक संघ', src: '/pdfs/org-3.pdf' },
+  { title: 'लोकतान्त्रिक खानी मजदुर संगठन', src: '/pdfs/org-4.pdf' },
+  { title: 'लोकतान्त्रिक स्वरोजगार ट्याक्सी मजदुर संगठन-स्वतन्त्रको', src: '/pdfs/org-5.pdf' },
+  { title: 'स्वतन्त्र गार्मेन्ट सिलाई श्रमिक सगठनको', src: '/pdfs/org-6.pdf' },
+  { title: 'स्वतन्त्र यातायात श्रमिक सगठनको', src: '/pdfs/org-7.pdf' },
+  { title: 'स्वतन्त्र वैदेशीक रोजगार श्रमिक', src: '/pdfs/org-8.pdf' },
+]
+
 export default function Page() {
   const [open, setOpen] = useState(false)
 
@@ -37,7 +48,7 @@ export default function Page() {
 
       <section className="stats"><div><strong>150k<span>+</span></strong><small>active members</small></div><div><strong>28</strong><small>affiliated federations</small></div><div><strong>55<span>+</span></strong><small>district committees</small></div><div><strong>77</strong><small>districts, one voice</small></div></section>
 
-      <section id="about" className="about section-pad"><div className="section-kicker">01 / Who we are</div><div className="about-grid"><div><h2>When we stand together, <em>we move things forward.</em></h2></div><div className="about-body"><p>From construction sites and factories to buses, farms, and homes, workers keep Nepal moving. SITUC exists to make sure the people doing that work are heard, protected, and valued.</p><p>We are independent from political parties, accountable to our members, and committed to practical change that reaches every worker — including those often left out.</p><a className="text-link" href="#values">What guides us <ArrowRight size={15} /></a></div></div></section>
+      <section id="about" className="about section-pad"><div className="section-kicker">01 / Who we are</div><div className="about-grid"><div><h2>When we stand together, <em>we move things forward.</em></h2></div><div className="about-body"><p>From construction sites and factories to buses, farms, and homes, workers keep Nepal moving. SITUC exists to make sure the people doing that work are heard, protected, and valued.</p><p>We are independent from political parties, accountable to our members, and committed to practical change that reaches every worker — including those often left out.</p><a className="text-link" href="#values">What guides us <ArrowRight size={15} /></a><div className="about-docs"><h3>Our other oginazations and their details</h3><div className="pdf-grid">{organizationDocs.map((doc) => <article className="pdf-card" key={doc.src}><p>{doc.title}</p><iframe src={doc.src} title={doc.title} loading="lazy" /><a href={doc.src} target="_blank" rel="noreferrer">Open PDF <ArrowRight size={14} /></a></article>)}</div></div></div></div></section>
 
       <section id="values" className="values section-pad"><div className="section-kicker">02 / What we stand for</div><div className="values-heading"><h2>Rights are not a privilege.<br /><em>They are the starting point.</em></h2><p>Our work is simple to say and hard to ignore: make decent work possible for everyone.</p></div><div className="value-grid">{values.map(({ icon: Icon, title, text }, index) => <article className="value-card" key={title}><div className={`value-icon icon-${index}`}><Icon size={21} /></div><span className="value-number">0{index + 1}</span><h3>{title}</h3><p>{text}</p><a href="#join" aria-label={`Learn more about ${title}`}><ArrowRight size={16} /></a></article>)}</div></section>
 
