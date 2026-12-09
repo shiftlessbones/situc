@@ -37,7 +37,7 @@ export default function Page() {
         <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
         <nav className={open ? 'nav-links is-open' : 'nav-links'}>
           <a href="#about" onClick={() => setOpen(false)}>About us</a><a href="#values" onClick={() => setOpen(false)}>Our values</a><a href="#updates" onClick={() => setOpen(false)}>Updates</a><a href="#contact" onClick={() => setOpen(false)}>Contact</a>
-          <a href="#join" className="nav-cta" onClick={() => setOpen(false)}>Join the union <ArrowRight size={16} /></a>
+          <a href="https://situc-frontent.vercel.app/" className="nav-cta" onClick={() => setOpen(false)}>Join the union <ArrowRight size={16} /></a>
         </nav>
       </header>
 
